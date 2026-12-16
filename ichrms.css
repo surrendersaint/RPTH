@@ -2,6 +2,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600&family=Zeyada&display=swap');
 
 #ichrms {
+  max-width: 800px;
+  box-sizing: border-box;
+  padding: 30px;
+  margin: auto;
+}
+
+#ichrms .wrp {
   width: 100%;
   display: flex;
   column-gap: 7%;
