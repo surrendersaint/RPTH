@@ -1,0 +1,79 @@
+@import url('https://fonts.cdnfonts.com/css/ratherlafia-forghive');
+@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600&family=Zeyada&display=swap');
+
+#ichrms {
+  width: 100%;
+  display: flex;
+  column-gap: 7%;
+  row-gap: 75px;
+  align-items:
+  flex-start;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+#ichrms .grp {
+  width: clamp(140px, calc((500px - 100%) * 999), min(100%, 360px));
+  flex: 0 0 auto;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+  padding: 3px 6px;
+  rotate: -5deg;
+}
+
+#ichrms .tbp {
+  width: clamp(30%, calc((200px - 100%) * 999), 100%);
+  height: 0; box-sizing: content-box;
+  padding-top: clamp(22.5%, calc((200px - 100%) * 999), 133.33%);
+  background: var(--grp0),#FFF;
+}
+
+#ichrms .malq {
+  font: clamp(1.4rem, 4vw, 3rem) ratherlafia forghive;
+  position: absolute;
+  bottom: -5%;
+  left: -26px;
+  line-height: 1;
+  rotate: 15deg;
+  width: max-content;
+}
+
+#ichrms .txq {
+  width: 100%;
+  text-align: justify;
+  font: clamp(0.9rem, 0.85vw, 1rem) Bai Jamjuree;
+  color: #FFF;
+  line-height: 1.6;
+  flex: 1 1 320px;
+}
+
+#ichrms .xe {
+  width: fit-content;
+  position: relative;
+  margin-left: auto;
+}
+
+#ichrms .nt {
+  width: fit-content;
+  box-sizing: border-box;
+  padding: 5px 15px;
+  background: #FFFFFF24;
+  backdrop-filter: blur(2px);
+  color: #e1e1e1;
+  font-size: clamp(0.7rem, 1vw, 0.9rem);
+  border: 1px dashed #444;
+  position: relative;
+  z-index: 19;
+  border-radius: 500px;
+}
+
+#ichrms .pcn {
+  aspect-ratio: 1 / 1;
+  position: absolute;
+  background: var(--ncp);
+}
