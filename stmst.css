@@ -1,0 +1,130 @@
+#stmst {
+  position: relative;
+  width: min(90vmin, 480px);
+  aspect-ratio: 1 / 1;
+  margin: auto;
+}
+
+#stmst .pt {
+  position: absolute;
+  left: 30%;
+  top: 48%;
+  width: 40%;
+  aspect-ratio: 1 / 1;
+  opacity: 0;
+  transform: scale(.8);
+  transition: opacity .9s .25s ease, transform 1s .25s cubic-bezier(.2, 1.2, .4, 1);
+  pointer-events: none;
+  cursor: pointer;
+}
+
+#stmst.rv .pt {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+#stmst svg.pl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stmst.rv svg.pl {
+  pointer-events: none;
+}
+
+#stmst #L,
+#stmst #R {
+  transform-origin: 98px 84px;
+  transition: transform 1.2s cubic-bezier(.3, 1.15, .4, 1);
+}
+
+#stmst.rv #L {
+  transform: rotate(38deg);
+}
+
+#stmst.rv #R {
+  transform: rotate(-38deg);
+}
+
+#stmst .st {
+  fill: none;
+  stroke: #4f7a40;
+  stroke-linecap: round;
+}
+
+#stmst .tw {
+  fill: none;
+  stroke: #a9733a;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+#stmst .l0 {
+  fill: url(#g0);
+}
+
+#stmst .l1 {
+  fill: url(#g1);
+}
+
+#stmst .l2 {
+  fill: url(#g2);
+}
+
+#stmst .l3 {
+  fill: url(#g3);
+}
+
+#stmst .bw {
+  transition: opacity .35s ease;
+}
+
+#stmst .bw.pk {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#stmst .br {
+  cursor: pointer;
+  transition: transform .3s;
+  transform-box: fill-box;
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stmst .br .b {
+  fill: url(#br);
+}
+
+#stmst .sp {
+  fill: #fff;
+  opacity: .5;
+  pointer-events: none;
+}
+
+#stmst .br:hover {
+  transform: scale(1.15);
+}
+
+#stmst .bw.pk .br {
+  transform: scale(.2);
+}
+
+#stmst .br:focus,
+#stmst .br:focus-visible {
+  outline: none;
+}
+
+#stmst .bo {
+  position: absolute;
+  left: 25%;
+  top: 12%;
+  width: 54%;
+  aspect-ratio: 3 / 2;
+  pointer-events: none;
+}
