@@ -1,6 +1,5 @@
 #stmst {
   position: relative;
-  width: min(90vmin, 480px);
   aspect-ratio: 1 / 1;
   margin: auto;
 }
