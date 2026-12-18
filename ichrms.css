@@ -20,7 +20,7 @@
 }
 
 #ichrms .grp {
-  width: clamp(140px, calc((500px - 100%) * 999), min(100%, 360px));
+  width: clamp(140px, calc((650px - 100%) * 999), min(100%, 360px));
   flex: 0 0 auto;
   margin: 0 auto;
   position: relative;
