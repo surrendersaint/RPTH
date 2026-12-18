@@ -41,7 +41,7 @@
 }
 
 #ichrms .malq {
-  font: clamp(1.4rem, 4vw, 3rem) ratherlafia forghive;
+  font: clamp(1.4rem, 3vw, 3rem) ratherlafia forghive;
   position: absolute;
   bottom: -5%;
   left: -26px;
