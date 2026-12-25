@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+#ap {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  aspect-ratio: 1;
+  margin: 40px auto;
+  font-family: 'Itim', sans-serif;
+}
+
+#ap > br {
+  display: none;
+}
+
+#ap .item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  object-fit: contain;
+  filter: none;
+  box-shadow: none;
+}
+
+#ap .cloth {
+  position: absolute;
+  left: -10%;
+  top: -10%;
+  width: 120%;
+  height: 120%;
+  max-width: none;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .18));
+  transition: opacity .7s;
+}
+
+#ap .open {
+  position: absolute;
+  left: 0;
+  top: -5%;
+  width: 100%;
+  height: 90%;
+  z-index: 4;
+  border: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+#ap .postit {
+  position: absolute;
+  aspect-ratio: 1;
+  z-index: 2;
+  visibility: hidden;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+  font-family: 'Itim', sans-serif;
+  box-shadow: 3px 8px 10px rgba(0, 0, 0, .2);
+  animation: ap-shake 4.5s ease-in-out infinite;
+}
+
+#ap .postit::before {
+  content: '';
+  position: absolute;
+  left: 27%;
+  top: -10px;
+  width: 46%;
+  height: 20px;
+  background: rgba(205, 195, 170, .6);
+  transform: rotate(-4deg);
+}
+
+#ap .popup {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#ap .paper {
+  box-sizing: border-box;
+  width: 90%;
+  max-width: 370px;
+  max-height: 85%;
+  overflow: auto;
+  padding: 30px 24px 20px;
+  background: #fffdf3;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .45);
+  animation: ap-pop .4s cubic-bezier(.3, 1.5, .5, 1);
+}
+
+#ap .msg {
+  min-height: 224px;
+  text-align: left;
+  font-size: 18px;
+  line-height: 32px;
+  background: repeating-linear-gradient(transparent 0 31px, #bccfe8 31px 32px);
+}
+
+#ap.opened .open {
+  display: none;
+}
+
+#ap.opened .cloth {
+  opacity: 0;
+  transition-delay: 2s;
+}
+
+#ap.opened .postit {
+  visibility: visible;
+  transition: visibility 0s 1.4s;
+}
+
+#ap.reading .popup {
+  display: flex;
+}
+
+@keyframes ap-shake {
+  0%, 80%, 100% {
+    transform: rotate(4deg);
+  }
+  85% {
+    transform: rotate(7deg);
+  }
+  90% {
+    transform: rotate(2deg);
+  }
+  95% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes ap-pop {
+  from {
+    transform: scale(.5) rotate(-8deg);
+    opacity: 0;
+  }
+}
