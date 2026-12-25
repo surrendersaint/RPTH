@@ -1,11 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
 #ap {
   position: relative;
   width: 100%;
   max-width: 430px;
   aspect-ratio: 1;
   margin: 40px auto;
-  font-family: 'Itim', sans-serif;
+  font-family: Itim;
 }
 
 #ap > br {
@@ -60,9 +61,9 @@
   border: 0;
   padding: 4px;
   cursor: pointer;
-  font-family: 'Itim', sans-serif;
-  box-shadow: 3px 8px 10px rgba(0, 0, 0, .2);
+  font-family: Itim;
   animation: ap-shake 4.5s ease-in-out infinite;
+  border-radius: 0 !important;
 }
 
 #ap .postit::before {
