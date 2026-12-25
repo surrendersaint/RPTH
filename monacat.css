@@ -6,7 +6,7 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-rows: repeat(6, minmax(0, 1fr));
     width: 100%;
-    max-width: 440px;
+    container-type: inline-size;
     aspect-ratio: 1;
     margin: 0 auto;
     border: 4px solid var(--line);
@@ -26,13 +26,13 @@
 
   #mnc .num {
     position: absolute;
-    top: 8px;
-    left: 10px;
+    top: 2cqi;
+    left: 2.5cqi;
     color: var(--num);
     text-shadow: 0 0 4px #000, 0 0 2px #000;
-    font: 700 1.4rem/1 Mali;
+    font: 700 5.5cqi/1 Mali;
   }
-  #mnc .n2 .num, #mnc .n4 .num { top: auto; bottom: 8px; }
+  #mnc .n2 .num, #mnc .n4 .num { top: auto; bottom: 2cqi; }
 
   #mnc .n1 { grid-area: 1 / 1 / 3 / 3; }
   #mnc .n2 { grid-area: 1 / 3 / 4 / 4; }
@@ -60,31 +60,28 @@
     background: #0000008c;
     cursor: pointer;
   }
-  
   #mnc .card {
     position: relative;
     width: 85%;
-    max-width: 340px;
     aspect-ratio: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 16px;
+    gap: 2.5cqi;
+    padding: 3.5cqi;
     background: var(--popup-bg);
     color: var(--text);
-    border: 28px solid transparent;
+    border: 6cqi solid transparent;
     border-image: url(https://cdn.imgchest.com/files/e890e6283ea1.png) 40 round;
     text-align: center;
     pointer-events: none;
-    border-radius: 30px;
+    border-radius: 7cqi;
   }
-  
   #mnc .pic { flex: 1; min-height: 0; }
-
   #mnc .desc {
-    padding: 10px 12px;
+    padding: 2cqi 3cqi;
+    font-size: 4cqi;
+    line-height: 1.7;
     background: var(--desc-bg);
     border: 1px dashed var(--desc-line);
-    border-radius: 14px;
-    line-height: 1.7;
+    border-radius: 3cqi;
   }
