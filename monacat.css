@@ -79,10 +79,10 @@
   }
   #mnc .pic { width: 70%; aspect-ratio: 1; min-height: 0; align-self: center; }
   #mnc .desc {
-    padding: 2cqi 3cqi;
-    font-size: 4cqi;
-    line-height: 1.7;
+    padding: clamp(4px, 2cqi, 10px) clamp(6px, 3cqi, 12px);
+    font-size: clamp(9px, 3.4cqi, 16px);
     background: var(--desc-bg);
     border: 1px dashed var(--desc-line);
-    border-radius: 3cqi;
+    border-radius: 14px;
+    line-height: 1.6;
   }
