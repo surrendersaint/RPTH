@@ -27,8 +27,9 @@
 
 #ap .cloth {
   position: absolute;
-  left: -10%;
+  left: 50%;
   top: -10%;
+  transform: translateX(-50%);
   width: 120%;
   height: 120%;
   max-width: none;
