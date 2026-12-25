@@ -11,6 +11,21 @@
   const mix = (a, b, t) => a + (b - a) * t;
   const fold = u => Math.sin(u * Math.PI * 9 + Math.sin(u * 7));
 
+  const read = (name, fallback) => {
+    const n = parseFloat(canvas.style.getPropertyValue(name));
+    return Number.isFinite(n) ? n : fallback;
+  };
+  const dx = read('--x', 0) / 100, dy = read('--y', 0) / 100;
+  const sw = read('--w', 100) / 100, sh = read('--h', 100) / 100;
+  const hem = 0.05 + 0.77 * sh;
+
+  Object.assign(find('.open').style, {
+    left: (0.5 + dx - 0.47 * sw) * 100 + '%',
+    width: 94 * sw + '%',
+    top: (dy - 0.06) * 100 + '%',
+    height: (hem + 0.06) * 100 + '%'
+  });
+
   function resize() {
     size = canvas.clientWidth;
     const dpr = window.devicePixelRatio || 1;
@@ -21,15 +36,15 @@
   function point(u, v, p, time) {
     const t = ease(clamp(p * 1.25 - (1 - u) * 0.18 - 0.04 * Math.sin(u * Math.PI * 3)));
     const wave = Math.sin(Math.PI * t);
-    const top = mix(0.05 - 0.11 * Math.sin(Math.PI * u), 0.93 + fold(u) * 0.015, t);
-    const bottom = mix(0.82 + fold(u) * 0.018, 1.01 + fold(u) * 0.01, ease(clamp(p * 1.6)));
-    const half = 0.36 + 0.11 * Math.sqrt(v) + 0.09 * t * v;
+    const top = mix(0.05 - 0.11 * Math.sin(Math.PI * u), hem + 0.11 + fold(u) * 0.015, t);
+    const bottom = mix(hem + fold(u) * 0.018, hem + 0.19 + fold(u) * 0.01, ease(clamp(p * 1.6)));
+    const half = (0.36 + 0.11 * Math.sqrt(v) + 0.09 * t * v) * sw;
     const x = 0.5 + (u - 0.5) * 2 * half
       + fold(u) * 0.006 * v
       + Math.sin(v * 9 - p * 12 + u * 4) * 0.022 * wave
       + Math.sin(time + v * 3) * 0.002 * v;
     const y = mix(top, bottom, v) + Math.sin(v * Math.PI * 5 + u * 3 - p * 9) * 0.025 * wave * Math.sin(Math.PI * v);
-    return [x * size / 1.2 + size / 12, y * size / 1.2 + size / 12];
+    return [(x + dx + 0.2) * size / 1.4, (y + dy + 0.2) * size / 1.4];
   }
 
   function draw(now) {
@@ -53,18 +68,19 @@
         ctx.stroke();
       }
     }
-    if (p < 1) requestAnimationFrame(draw);
+    if (start !== null && p < 1) requestAnimationFrame(draw);
   }
 
   find('.open').onclick = () => {
     if (start !== null) return;
     start = performance.now();
     box.classList.add('opened');
+    requestAnimationFrame(draw);
   };
   find('.postit').onclick = () => box.classList.add('reading');
   document.addEventListener('click', e => {
     if (!e.target.closest('#ap .paper, #ap .postit')) box.classList.remove('reading');
   });
 
-  requestAnimationFrame(draw);
+  new ResizeObserver(() => { if (start === null) draw(0); }).observe(canvas);
 })();
