@@ -2,8 +2,7 @@
 
 #ap {
   position: relative;
-  width: 100%;
-  max-width: 430px;
+  max-width: 100%;
   aspect-ratio: 1;
   margin: 40px auto;
   font-family: Itim;
