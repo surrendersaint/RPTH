@@ -18,6 +18,7 @@
   const dx = read('--x', 0) / 100, dy = read('--y', 0) / 100;
   const sw = read('--w', 100) / 100, sh = read('--h', 100) / 100;
   const hem = 0.05 + 0.77 * sh;
+  const floor = read('--floor', 0) / 100;
 
   Object.assign(find('.open').style, {
     left: (0.5 + dx - 0.47 * sw) * 100 + '%',
@@ -36,8 +37,8 @@
   function point(u, v, p, time) {
     const t = ease(clamp(p * 1.25 - (1 - u) * 0.18 - 0.04 * Math.sin(u * Math.PI * 3)));
     const wave = Math.sin(Math.PI * t);
-    const top = mix(0.05 - 0.11 * Math.sin(Math.PI * u), hem + 0.11 + fold(u) * 0.015, t);
-    const bottom = mix(hem + fold(u) * 0.018, hem + 0.19 + fold(u) * 0.01, ease(clamp(p * 1.6)));
+    const top = mix(0.05 - 0.11 * Math.sin(Math.PI * u), hem + 0.11 + floor + fold(u) * 0.015, t);
+    const bottom = mix(hem + fold(u) * 0.018, hem + 0.19 + floor + fold(u) * 0.01, ease(clamp(p * 1.6)));
     const half = (0.36 + 0.11 * Math.sqrt(v) + 0.09 * t * v) * sw;
     const x = 0.5 + (u - 0.5) * 2 * half
       + fold(u) * 0.006 * v
