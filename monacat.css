@@ -1,0 +1,90 @@
+  #mnc, #mnc * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #mnc {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border: 4px solid var(--line);
+    font-family: Mali;
+  }
+
+  #mnc .cover { position: absolute; inset: 0; }
+
+  #mnc .box {
+    position: relative;
+    border: 2px solid var(--line);
+    background: var(--box);
+    cursor: pointer;
+  }
+  #mnc .box:hover { box-shadow: inset 0 0 0 100px #ffffff26; }
+  #mnc .box:focus-visible { border-color: var(--num); }
+
+  #mnc .num {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    color: var(--num);
+    text-shadow: 0 0 4px #000, 0 0 2px #000;
+    font: 700 1.4rem/1 Mali;
+  }
+  #mnc .n2 .num, #mnc .n4 .num { top: auto; bottom: 8px; }
+
+  #mnc .n1 { grid-area: 1 / 1 / 3 / 3; }
+  #mnc .n2 { grid-area: 1 / 3 / 4 / 4; }
+  #mnc .n3 { grid-area: 1 / 4 / 3 / 7; }
+  #mnc .n4 { grid-area: 3 / 6 / 7 / 7; }
+  #mnc .n5 { grid-area: 3 / 1 / 4 / 3; }
+  #mnc .n6 { grid-area: 3 / 4 / 5 / 6; }
+  #mnc .n7 { grid-area: 4 / 1 / 7 / 2; }
+  #mnc .n8 { grid-area: 4 / 2 / 7 / 4; }
+  #mnc .n9 { grid-area: 5 / 4 / 7 / 6; }
+
+  #mnc .popup {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+  }
+  #mnc .box:focus + .popup { display: flex; }
+
+  #mnc .backdrop {
+    position: absolute;
+    inset: 0;
+    background: #0000008c;
+    cursor: pointer;
+  }
+  
+  #mnc .card {
+    position: relative;
+    width: 85%;
+    max-width: 340px;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: var(--popup-bg);
+    color: var(--text);
+    border: 28px solid transparent;
+    border-image: url(https://cdn.imgchest.com/files/e890e6283ea1.png) 40 round;
+    text-align: center;
+    pointer-events: none;
+    border-radius: 30px;
+  }
+  
+  #mnc .pic { flex: 1; min-height: 0; }
+
+  #mnc .desc {
+    padding: 10px 12px;
+    background: var(--desc-bg);
+    border: 1px dashed var(--desc-line);
+    border-radius: 14px;
+    line-height: 1.7;
+  }
